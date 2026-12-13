@@ -6,8 +6,8 @@ import { walkPosixPathsSync } from "@red-cup-engineering/computer-filepath-engin
 const EXCLUDED_DIRECTORY_NAMES = ["legacy", "triage", "node_modules", "dist", "test", "fixtures"];
 /** The directories a section's glossary files its carriers under. Each is one term carrier whatever its facet. */
 export const GLOSSARY_FACETS = Object.freeze({ terms: "term", concepts: "concept", topics: "topic" });
-const FACET_DIRECTORY_PATTERN = /(?:^|\/)content\/text\/glossary\/(terms|concepts|topics)\//u;
-const CARRIER_SUFFIX_PATTERN = /(^|\/)content\/text\/glossary\/(?:terms|concepts|topics)\/[^/]+$/u;
+const FACET_DIRECTORY_PATTERN = /(?:^|\/)content\/text\/(?:glossary|documents\/articles\/glossary-articles)\/(terms|concepts|topics)\//u;
+const CARRIER_SUFFIX_PATTERN = /(^|\/)content\/text\/(?:glossary|documents\/articles\/glossary-articles)\/(?:terms|concepts|topics)\/[^/]+$/u;
 
 /**
  * Every glossary carrier (term, concept or topic) Markdown file under `root`, excluding any path
@@ -39,7 +39,7 @@ export function subsectionOf(root, absolutePath) {
 
 /**
  * The section owning a glossary carrier path: the root-relative directory that carries
- * `content/text/glossary/{terms,concepts,topics}/`, which is the carrier's concept scheme. Unlike
+ * `content/text/glossary/` or `content/text/documents/articles/glossary-articles/` facet, which identifies the carrier's concept scheme. Unlike
  * `subsectionOf`, this keeps every nested section distinct, so one index over the whole 561 Group
  * still tells each section's glossary apart. A section's terms, concepts and topics share one scheme.
  * @param {string} path root-relative carrier path
