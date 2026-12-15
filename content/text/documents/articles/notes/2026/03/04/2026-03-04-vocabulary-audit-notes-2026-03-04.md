@@ -1,6 +1,9 @@
 ---
 title: Vocabulary Audit Notes — 2026-03-04
+date-created: 2026-03-04 00:00:00
+name: vocabulary-audit-2026-03-04
 ---
+
 Spot-check of 10 of 69 canonical terms in `relationality/terms/`.
 
 ## Strengths
